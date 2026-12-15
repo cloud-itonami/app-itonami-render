@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-render
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamirenderpipeline.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-render")
+  (:iri-base "https://itonami.cloud/ns/itonami-render-pipeline#")
+
+  (class :itonami-render-pipeline/RenderPipelineSpec
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-render-pipeline/DomainGovernedArtifact])
+    (:primary-key :itonami-render-pipeline/entityId)
+    (:required [:itonami-render-pipeline/entityId :itonami-render-pipeline/specName :itonami-render-pipeline/stageOrder :itonami-render-pipeline/isActive :itonami-render-pipeline/lastModified])
+    (:invariant "Every TerrainPatch must have a valid seed, non-zero amplitude, and skirtDepth >= 1 to prevent visible cracks at patch boundaries.")
+    (:meaning "Guards deterministic heightfield generation"))
+
+  (class :itonami-render-pipeline/TerrainPatch
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-render-pipeline/DomainGovernedArtifact])
+    (:primary-key :itonami-render-pipeline/entityId)
+    (:required [:itonami-render-pipeline/entityId :itonami-render-pipeline/patchCoordinates :itonami-render-pipeline/patchSize :itonami-render-pipeline/baseSegments :itonami-render-pipeline/amplitude :itonami-render-pipeline/seed :itonami-render-pipeline/skirtDepth])
+    (:invariant "lodHigh triangle count must be strictly greater than lodLow to ensure meaningful LOD reduction.")
+    (:meaning "Enforces screen-space LOD ordering"))
+
+  (class :itonami-render-pipeline/VegetationAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-render-pipeline/DomainGovernedArtifact])
+    (:primary-key :itonami-render-pipeline/entityId)
+    (:required [:itonami-render-pipeline/entityId :itonami-render-pipeline/species :itonami-render-pipeline/lodHigh :itonami-render-pipeline/lodLow :itonami-render-pipeline/clusterDensity :itonami-render-pipeline/isActive])
+    (:invariant "A QualityContract with isEnforced=true must have minFrameRate > 0 and maxDrawCalls > 0.")
+    (:meaning "CI gate for render output acceptance"))
+
+  (class :itonami-render-pipeline/BuildingSilhouette
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-render-pipeline/DomainGovernedArtifact])
+    (:primary-key :itonami-render-pipeline/entityId)
+    (:required [:itonami-render-pipeline/entityId :itonami-render-pipeline/archetype :itonami-render-pipeline/lodCount :itonami-render-pipeline/footprintArea :itonami-render-pipeline/heightUnits :itonami-render-pipeline/isActive])
+    (:invariant "MaterialDefinition.readabilityScore must be in range [0.0, 1.0]; values below 0.3 trigger a warning.")
+    (:meaning "Prevents unreadable material assignments"))
+
+  (class :itonami-render-pipeline/MaterialDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-render-pipeline/DomainGovernedArtifact])
+    (:primary-key :itonami-render-pipeline/entityId)
+    (:required [:itonami-render-pipeline/entityId :itonami-render-pipeline/materialName :itonami-render-pipeline/readabilityScore :itonami-render-pipeline/textureCount :itonami-render-pipeline/shaderProfile :itonami-render-pipeline/isActive])
+    (:invariant "All RenderPipelineSpec.stageOrder values within a pipeline must be unique and non-negative.")
+    (:meaning "Ensures deterministic pipeline execution"))
+
+  (class :itonami-render-pipeline/QualityContract
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-render-pipeline/DomainGovernedArtifact])
+    (:primary-key :itonami-render-pipeline/entityId)
+    (:required [:itonami-render-pipeline/entityId :itonami-render-pipeline/contractVersion :itonami-render-pipeline/minFrameRate :itonami-render-pipeline/maxDrawCalls :itonami-render-pipeline/isEnforced :itonami-render-pipeline/lastEvaluated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A shared render quality contract (ADR-0002) defining acceptance criteria for pipeline outputs."))
+
+  (relation :itonami-render-pipeline/pipelineContainsStage
+    (:from :itonami-render-pipeline/RenderPipelineSpec)
+    (:to :itonami-render-pipeline/TerrainPatch)
+    (:foreign-key :itonami-render-pipeline/entityId))
+
+  (relation :itonami-render-pipeline/terrainSupportsVegetation
+    (:from :itonami-render-pipeline/TerrainPatch)
+    (:to :itonami-render-pipeline/VegetationAsset)
+    (:foreign-key :itonami-render-pipeline/entityId))
+
+  (relation :itonami-render-pipeline/terrainHostsBuilding
+    (:from :itonami-render-pipeline/TerrainPatch)
+    (:to :itonami-render-pipeline/BuildingSilhouette)
+    (:foreign-key :itonami-render-pipeline/entityId))
+
+  (relation :itonami-render-pipeline/buildingUsesMaterial
+    (:from :itonami-render-pipeline/BuildingSilhouette)
+    (:to :itonami-render-pipeline/MaterialDefinition)
+    (:foreign-key :itonami-render-pipeline/entityId))
+
+  (relation :itonami-render-pipeline/pipelineGovernedByQuality
+    (:from :itonami-render-pipeline/RenderPipelineSpec)
+    (:to :itonami-render-pipeline/QualityContract)
+    (:foreign-key :itonami-render-pipeline/entityId))
+
+  (action :itonami-render-pipeline/bake-terrain-patch
+    (:target :itonami-render-pipeline/TerrainPatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Bakes a deterministic heightfield patch with high/medium/low LODs, analytic normals, and crack-hiding skirts."))
+
+  (action :itonami-render-pipeline/generate-vegetation-cluster
+    (:target :itonami-render-pipeline/VegetationAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates a deterministic vegetation mesh with screen-space LODs and registers it for WebGPU."))
+
+  (action :itonami-render-pipeline/evaluate-quality-contract
+    (:target :itonami-render-pipeline/QualityContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the shared render quality contract checks against current pipeline outputs."))
+
+  (action :itonami-render-pipeline/register-material-profile
+    (:target :itonami-render-pipeline/MaterialDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers or updates a material definition with readability scoring and shader profile binding."))
+
+  (action :itonami-render-pipeline/promote-building-silhouette
+    (:target :itonami-render-pipeline/BuildingSilhouette)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Promotes a building silhouette from draft to active render inclusion with LOD validation."))
+
+)
