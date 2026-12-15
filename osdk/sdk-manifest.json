@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-render-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiRender",
+  "ontologySha256": "e57dc82e4fe7c530ab6613a367bb50d72afc5aa2d61eb5ba980e69e1070937f1",
+  "ontologyMetadataSha256": "36a3e7b7c5e6692aea34059032f7fee27de80ea7ac93f77a9c8605b6efa3fb73",
+  "sdkTreeSha256": "51acd5c082de8ed70e2baeed2e7092bef68ccf395b812694e29285d1ebe24fe0",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b6eadce0fd9f1c6be26cda69af866c07e2a0553ead6eb6355c36ceb2bb18a211"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7618741986334a7756e13d2b837e6b5f4d7fcbc6b5f5f9d71c1d3d3fe695ea97"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e1447401d781390e542f2469c09591ed1eaa43309a85895f6b2e576c249731fd"
+    },
+    {
+      "path": "sdk/ontology/actions/bakeTerrainPatch.ts",
+      "sha256": "2100718b7338b7b787715211698e00f3c65e20227254aad73eaa2ad5d3423c29"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateQualityContract.ts",
+      "sha256": "5d760e589aae3b1b9194fdb0c252f395f5b4a07457970c2f7cdb4b635e4f1efa"
+    },
+    {
+      "path": "sdk/ontology/actions/generateVegetationCluster.ts",
+      "sha256": "32018c2a7050ecbe35c6df9cf5e128bdcb76ff84160df731e971c2091f951375"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteBuildingSilhouette.ts",
+      "sha256": "cd26ad9748697960f7945d450bb41862d3967455f355b50044ad7c934ddfa3da"
+    },
+    {
+      "path": "sdk/ontology/actions/registerMaterialProfile.ts",
+      "sha256": "8e4365aa7f83748f87580290fbf75968bb951983d827ec2294b59cf743f8358c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b0d37c6e8e31d766a45db741f2d368e12f1981b6e2718604d3caf962389bfe6e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b62639c8accf57ff5be64369814155711c4e1e651d551cbc6fbb5b1b6eaf2558"
+    },
+    {
+      "path": "sdk/ontology/objects/BuildingSilhouette.ts",
+      "sha256": "c38d4d7eb2122d297377c3f1094553e4b1b5a29eb38408c48b06bd473d122574"
+    },
+    {
+      "path": "sdk/ontology/objects/MaterialDefinition.ts",
+      "sha256": "c7dfba8d401faff1deb92cf2c136b304e2ea05c0adc5cbd89704fe65aaa95796"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityContract.ts",
+      "sha256": "be78e8e38eef695186e5038a47f12fad3ab32bcf0bb957fbcbf89b6bd08e3bef"
+    },
+    {
+      "path": "sdk/ontology/objects/RenderPipelineSpec.ts",
+      "sha256": "4105f326f28ea1c3e7b7e9eb8170c153316c770b2a924d90820f1c32824322ed"
+    },
+    {
+      "path": "sdk/ontology/objects/TerrainPatch.ts",
+      "sha256": "51298968b7b4406a28491d3637136ae2e910842abdb16aee279a6e004fcb5110"
+    },
+    {
+      "path": "sdk/ontology/objects/VegetationAsset.ts",
+      "sha256": "293c244bca7782c9bd9da3c51bf68d80817474039dde1794753d2288b1f62e8e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
