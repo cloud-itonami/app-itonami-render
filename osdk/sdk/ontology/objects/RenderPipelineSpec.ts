@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TerrainPatch } from './TerrainPatch.js';
 import type { QualityContract } from './QualityContract.js';
+import type { TerrainPatch } from './TerrainPatch.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +18,35 @@ import type {
 
 export namespace RenderPipelineSpec {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastModified'
+    | 'ontologyVerificationState'
+    | 'postProcessChain'
+    | 'repositoryAnchorId'
+    | 'samplingStrategy'
     | 'specName'
     | 'stageOrder'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'worldPreset';
 
   export interface Links {
     readonly qualityContracts: QualityContract.ObjectSet;
-    readonly stages: TerrainPatch.ObjectSet;
+    readonly terrainPatches: TerrainPatch.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +86,27 @@ export namespace RenderPipelineSpec {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostProcessChain'
+     */
+    readonly postProcessChain: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SamplingStrategy'
+     */
+    readonly samplingStrategy: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,7 +118,7 @@ export namespace RenderPipelineSpec {
      *
      *   display name: 'StageOrder'
      */
-    readonly stageOrder: $PropType['integer'] | undefined;
+    readonly stageOrder: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +131,12 @@ export namespace RenderPipelineSpec {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WorldPreset'
+     */
+    readonly worldPreset: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,8 +167,8 @@ export interface RenderPipelineSpec extends $ObjectTypeDefinition {
     strictProps: RenderPipelineSpec.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RenderPipelineSpec';
-    description: 'A declarative specification governing a render pipeline stage, sourced from resources/kotoba/render/pipeline_specs.edn.';
-    displayName: 'Pipeline Specification';
+    description: 'A declarative pipeline specification from resources/kotoba/render/pipeline_specs.edn governing stage ordering, sampling, and post-processing.';
+    displayName: 'Render Pipeline Spec';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,19 +176,25 @@ export interface RenderPipelineSpec extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       qualityContracts: $ObjectMetadata.Link<QualityContract, true>;
-      stages: $ObjectMetadata.Link<TerrainPatch, true>;
+      terrainPatches: $ObjectMetadata.Link<TerrainPatch, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +234,27 @@ export interface RenderPipelineSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostProcessChain'
+       */
+      postProcessChain: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SamplingStrategy'
+       */
+      samplingStrategy: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +266,7 @@ export interface RenderPipelineSpec extends $ObjectTypeDefinition {
        *
        *   display name: 'StageOrder'
        */
-      stageOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      stageOrder: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,6 +279,12 @@ export interface RenderPipelineSpec extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WorldPreset'
+       */
+      worldPreset: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.RenderPipelineSpec';
     status: 'ACTIVE';

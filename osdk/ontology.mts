@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,83 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-render under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objRenderPipelineSpec = defineObject({
-  apiName: "RenderPipelineSpec",
-  displayName: "Pipeline Specification",
-  pluralDisplayName: "Pipeline Specifications",
-  description: "A declarative specification governing a render pipeline stage, sourced from resources/kotoba/render/pipeline_specs.edn.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    specName: str(),
-    stageOrder: int(),
-    isActive: bool(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objTerrainPatch = defineObject({
   apiName: "TerrainPatch",
   displayName: "Terrain Patch",
   pluralDisplayName: "Terrain Patchs",
-  description: "A deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, UVs, and crack-hiding skirts.",
+  description: "A deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, continuous UVs, explicit bounds, and crack-hiding skirts.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -119,34 +140,13 @@ export const objTerrainPatch = defineObject({
     amplitude: dbl(),
     seed: int(),
     skirtDepth: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objVegetationAsset = defineObject({
-  apiName: "VegetationAsset",
-  displayName: "Vegetation Asset",
-  pluralDisplayName: "Vegetation Assets",
-  description: "A procedurally generated vegetation mesh (broadleaf, conifer, or shrub) with screen-space LODs and WebGPU registration data.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    species: str(),
-    lodHigh: int(),
-    lodLow: int(),
-    clusterDensity: dbl(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +156,53 @@ export const objBuildingSilhouette = defineObject({
   apiName: "BuildingSilhouette",
   displayName: "Building Silhouette",
   pluralDisplayName: "Building Silhouettes",
-  description: "A deterministically generated building mesh (stepped-tower or industrial-block) with screen-space LOD forms.",
+  description: "A deterministic stepped-tower or industrial-block building mesh with high, medium, and low screen-space LOD forms.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    archetype: str(),
-    lodCount: int(),
-    footprintArea: dbl(),
-    heightUnits: dbl(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    silhouetteType: str(),
+    footprintWidth: dbl(),
+    footprintDepth: dbl(),
+    totalHeight: dbl(),
+    floorCount: int(),
+    lodHigh: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objVegetationAsset = defineObject({
+  apiName: "VegetationAsset",
+  displayName: "Vegetation Asset",
+  pluralDisplayName: "Vegetation Assets",
+  description: "A deterministic procedural vegetation mesh (broadleaf, conifer, or shrub) with high/low screen-space LODs and explicit bounds.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    species: str(),
+    clusterDensity: dbl(),
+    minHeight: dbl(),
+    maxHeight: dbl(),
+    lodHigh: int(),
+    lodLow: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +212,25 @@ export const objMaterialDefinition = defineObject({
   apiName: "MaterialDefinition",
   displayName: "Material Definition",
   pluralDisplayName: "Material Definitions",
-  description: "A material specification with readability constraints, texture references, and shader configuration.",
+  description: "A registered material profile with PBR parameters, readability constraints, and texture binding references.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     materialName: str(),
-    readabilityScore: dbl(),
-    textureCount: int(),
-    shaderProfile: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    baseColorR: dbl(),
+    baseColorG: dbl(),
+    baseColorB: dbl(),
+    roughness: dbl(),
+    metallic: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,51 +240,58 @@ export const objQualityContract = defineObject({
   apiName: "QualityContract",
   displayName: "Quality Contract",
   pluralDisplayName: "Quality Contracts",
-  description: "A shared render quality contract (ADR-0002) defining acceptance criteria for pipeline outputs.",
+  description: "A shared render quality contract (ADR-0002) defining admission criteria and validation gates for pipeline artifacts.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     contractVersion: str(),
-    minFrameRate: dbl(),
+    minResolution: int(),
     maxDrawCalls: int(),
-    isEnforced: bool(),
-    lastEvaluated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    minFrameRate: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPipelineContainsStage = defineLink({
-  apiName: "pipelineContainsStage",
-  one: {
-    object: objRenderPipelineSpec,
-    metadata: {
-      apiName: "stages",
-      displayName: "stages",
-      pluralDisplayName: "stages",
-      visibility: "NORMAL",
-    },
+export const objRenderPipelineSpec = defineObject({
+  apiName: "RenderPipelineSpec",
+  displayName: "Render Pipeline Spec",
+  pluralDisplayName: "Render Pipeline Specs",
+  description: "A declarative pipeline specification from resources/kotoba/render/pipeline_specs.edn governing stage ordering, sampling, and post-processing.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    specName: str(),
+    stageOrder: str(),
+    samplingStrategy: str(),
+    postProcessChain: str(),
+    worldPreset: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objTerrainPatch,
-    metadata: {
-      apiName: "pipeline",
-      displayName: "pipeline",
-      pluralDisplayName: "pipeline",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
 });
 
-export const linkTerrainSupportsVegetation = defineLink({
-  apiName: "terrainSupportsVegetation",
+export const linkTerrainPatchContainsVegetation = defineLink({
+  apiName: "terrainPatchContainsVegetation",
   one: {
     object: objTerrainPatch,
     metadata: {
@@ -270,54 +313,31 @@ export const linkTerrainSupportsVegetation = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTerrainHostsBuilding = defineLink({
-  apiName: "terrainHostsBuilding",
-  one: {
-    object: objTerrainPatch,
-    metadata: {
-      apiName: "buildings",
-      displayName: "buildings",
-      pluralDisplayName: "buildings",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objBuildingSilhouette,
-    metadata: {
-      apiName: "terrainPatch",
-      displayName: "terrainPatch",
-      pluralDisplayName: "terrainPatch",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkBuildingUsesMaterial = defineLink({
-  apiName: "buildingUsesMaterial",
+export const linkBuildingSilhouetteUsesMaterial = defineLink({
+  apiName: "buildingSilhouetteUsesMaterial",
   one: {
     object: objBuildingSilhouette,
     metadata: {
-      apiName: "materials",
-      displayName: "materials",
-      pluralDisplayName: "materials",
+      apiName: "materialDefinitions",
+      displayName: "materialDefinitions",
+      pluralDisplayName: "materialDefinitions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMaterialDefinition,
     metadata: {
-      apiName: "building",
-      displayName: "building",
-      pluralDisplayName: "building",
+      apiName: "buildingSilhouette",
+      displayName: "buildingSilhouette",
+      pluralDisplayName: "buildingSilhouette",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPipelineGovernedByQuality = defineLink({
-  apiName: "pipelineGovernedByQuality",
+export const linkRenderPipelineSpecGovernsQuality = defineLink({
+  apiName: "renderPipelineSpecGovernsQuality",
   one: {
     object: objRenderPipelineSpec,
     metadata: {
@@ -330,20 +350,112 @@ export const linkPipelineGovernedByQuality = defineLink({
   toMany: {
     object: objQualityContract,
     metadata: {
-      apiName: "pipeline",
-      displayName: "pipeline",
-      pluralDisplayName: "pipeline",
+      apiName: "renderPipelineSpec",
+      displayName: "renderPipelineSpec",
+      pluralDisplayName: "renderPipelineSpec",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkRenderPipelineSpecIncludesTerrain = defineLink({
+  apiName: "renderPipelineSpecIncludesTerrain",
+  one: {
+    object: objRenderPipelineSpec,
+    metadata: {
+      apiName: "terrainPatches",
+      displayName: "terrainPatches",
+      pluralDisplayName: "terrainPatches",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTerrainPatch,
+    metadata: {
+      apiName: "renderPipelineSpec",
+      displayName: "renderPipelineSpec",
+      pluralDisplayName: "renderPipelineSpec",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkVegetationAssetConstrainedByQuality = defineLink({
+  apiName: "vegetationAssetConstrainedByQuality",
+  one: {
+    object: objVegetationAsset,
+    metadata: {
+      apiName: "qualityContracts",
+      displayName: "qualityContracts",
+      pluralDisplayName: "qualityContracts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objQualityContract,
+    metadata: {
+      apiName: "vegetationAsset",
+      displayName: "vegetationAsset",
+      pluralDisplayName: "vegetationAsset",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "renderPipelineOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "renderPipelineOntologyGovernedRecords",
+      displayName: "renderPipelineOntologyGovernedRecords",
+      pluralDisplayName: "renderPipelineOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTerrainPatch,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "renderPipelineOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "renderPipelineOntologyDomainItems",
+      displayName: "renderPipelineOntologyDomainItems",
+      pluralDisplayName: "renderPipelineOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTerrainPatch,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionBakeTerrainPatch = defineCreateObjectAction({
   objectType: objTerrainPatch,
   apiName: "bake-terrain-patch",
   displayName: "Bake Terrain Patch",
-  description: "Bakes a deterministic heightfield patch with high/medium/low LODs, analytic normals, and crack-hiding skirts.",
+  description: "Bakes a deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, continuous UVs, explicit bounds, and crack-hiding skirts using kotoba.render.terrain.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -358,17 +470,17 @@ export const actionBakeTerrainPatch = defineCreateObjectAction({
   },
 });
 
-export const actionGenerateVegetationCluster = defineCreateObjectAction({
-  objectType: objVegetationAsset,
-  apiName: "generate-vegetation-cluster",
-  displayName: "Generate Vegetation Cluster",
-  description: "Generates a deterministic vegetation mesh with screen-space LODs and registers it for WebGPU.",
+export const actionPromoteBuildingSilhouette = defineCreateObjectAction({
+  objectType: objBuildingSilhouette,
+  apiName: "promote-building-silhouette",
+  displayName: "Promote Building Silhouette",
+  description: "Promotes a building silhouette from draft status to production-ready, validating LOD consistency and material binding integrity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    species: reqStr(),
-    lodHigh: reqInt(),
-    lodLow: reqInt(),
+    silhouetteType: reqStr(),
+    footprintWidth: reqDbl(),
+    footprintDepth: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -377,17 +489,17 @@ export const actionGenerateVegetationCluster = defineCreateObjectAction({
   },
 });
 
-export const actionEvaluateQualityContract = defineCreateObjectAction({
-  objectType: objQualityContract,
-  apiName: "evaluate-quality-contract",
-  displayName: "Evaluate Quality Contract",
-  description: "Runs the shared render quality contract checks against current pipeline outputs.",
+export const actionGenerateVegetationCluster = defineCreateObjectAction({
+  objectType: objVegetationAsset,
+  apiName: "generate-vegetation-cluster",
+  displayName: "Generate Vegetation Cluster",
+  description: "Generates a deterministic vegetation cluster mesh with high/low screen-space LODs, explicit bounds, and WebGPU mesh registration data using kotoba.render.vegetation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    contractVersion: reqStr(),
-    minFrameRate: reqDbl(),
-    maxDrawCalls: reqInt(),
+    species: reqStr(),
+    clusterDensity: reqDbl(),
+    minHeight: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,13 +512,13 @@ export const actionRegisterMaterialProfile = defineCreateObjectAction({
   objectType: objMaterialDefinition,
   apiName: "register-material-profile",
   displayName: "Register Material Profile",
-  description: "Registers or updates a material definition with readability scoring and shader profile binding.",
+  description: "Registers a new material profile with PBR parameters, readability constraints, and texture binding references.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     materialName: reqStr(),
-    readabilityScore: reqDbl(),
-    textureCount: reqInt(),
+    baseColorR: reqDbl(),
+    baseColorG: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -415,17 +527,36 @@ export const actionRegisterMaterialProfile = defineCreateObjectAction({
   },
 });
 
-export const actionPromoteBuildingSilhouette = defineCreateObjectAction({
-  objectType: objBuildingSilhouette,
-  apiName: "promote-building-silhouette",
-  displayName: "Promote Building Silhouette",
-  description: "Promotes a building silhouette from draft to active render inclusion with LOD validation.",
+export const actionEvaluateQualityContract = defineCreateObjectAction({
+  objectType: objQualityContract,
+  apiName: "evaluate-quality-contract",
+  displayName: "Evaluate Quality Contract",
+  description: "Evaluates a quality contract against current pipeline artifacts, computing the validation digest and determining admission status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    archetype: reqStr(),
-    lodCount: reqInt(),
-    footprintArea: reqDbl(),
+    contractVersion: reqStr(),
+    minResolution: reqInt(),
+    maxDrawCalls: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionActivateRenderPipelineSpec = defineCreateObjectAction({
+  objectType: objRenderPipelineSpec,
+  apiName: "activate-render-pipeline-spec",
+  displayName: "Activate Render Pipeline Spec",
+  description: "Activates a render pipeline specification, validating stage ordering, sampling strategy, and post-processing chain against the governing quality contract.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    specName: reqStr(),
+    stageOrder: reqStr(),
+    samplingStrategy: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

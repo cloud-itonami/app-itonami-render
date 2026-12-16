@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TerrainPatch } from './TerrainPatch.js';
 import type { MaterialDefinition } from './MaterialDefinition.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +17,34 @@ import type {
 
 export namespace BuildingSilhouette {
   export type PropertyKeys =
-    | 'archetype'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'footprintArea'
+    | 'floorCount'
+    | 'footprintDepth'
+    | 'footprintWidth'
     | 'governanceStatus'
-    | 'heightUnits'
-    | 'isActive'
-    | 'lodCount'
+    | 'lodHigh'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'silhouetteType'
+    | 'totalHeight'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly materials: MaterialDefinition.ObjectSet;
-    readonly terrainPatch: $SingleLinkAccessor<TerrainPatch>;
+    readonly materialDefinitions: MaterialDefinition.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Archetype'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly archetype: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +72,21 @@ export namespace BuildingSilhouette {
     /**
      *   property status: active
      *
-     *   display name: 'FootprintArea'
+     *   display name: 'FloorCount'
      */
-    readonly footprintArea: $PropType['double'] | undefined;
+    readonly floorCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FootprintDepth'
+     */
+    readonly footprintDepth: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FootprintWidth'
+     */
+    readonly footprintWidth: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +96,33 @@ export namespace BuildingSilhouette {
     /**
      *   property status: active
      *
-     *   display name: 'HeightUnits'
+     *   display name: 'LodHigh'
      */
-    readonly heightUnits: $PropType['double'] | undefined;
+    readonly lodHigh: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LodCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lodCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SilhouetteType'
+     */
+    readonly silhouetteType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalHeight'
+     */
+    readonly totalHeight: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface BuildingSilhouette extends $ObjectTypeDefinition {
     strictProps: BuildingSilhouette.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BuildingSilhouette';
-    description: 'A deterministically generated building mesh (stepped-tower or industrial-block) with screen-space LOD forms.';
+    description: 'A deterministic stepped-tower or industrial-block building mesh with high, medium, and low screen-space LOD forms.';
     displayName: 'Building Silhouette';
     icon: {
       type: 'blueprint';
@@ -148,14 +174,13 @@ export interface BuildingSilhouette extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      materials: $ObjectMetadata.Link<MaterialDefinition, true>;
-      terrainPatch: $ObjectMetadata.Link<TerrainPatch, false>;
+      materialDefinitions: $ObjectMetadata.Link<MaterialDefinition, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +189,9 @@ export interface BuildingSilhouette extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Archetype'
+       *   display name: 'CanonicalTargetId'
        */
-      archetype: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +219,21 @@ export interface BuildingSilhouette extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FootprintArea'
+       *   display name: 'FloorCount'
        */
-      footprintArea: $PropertyDef<'double', 'nullable', 'single'>;
+      floorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FootprintDepth'
+       */
+      footprintDepth: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FootprintWidth'
+       */
+      footprintWidth: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +243,33 @@ export interface BuildingSilhouette extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HeightUnits'
+       *   display name: 'LodHigh'
        */
-      heightUnits: $PropertyDef<'double', 'nullable', 'single'>;
+      lodHigh: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LodCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      lodCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SilhouetteType'
+       */
+      silhouetteType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalHeight'
+       */
+      totalHeight: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

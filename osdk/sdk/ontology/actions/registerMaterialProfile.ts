@@ -11,6 +11,30 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerMaterialProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    baseColorB: {
+      displayName: 'BaseColorB';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    baseColorG: {
+      displayName: 'BaseColorG';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    baseColorR: {
+      displayName: 'BaseColorR';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,35 +65,35 @@ export namespace registerMaterialProfile {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     materialName: {
       displayName: 'MaterialName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    readabilityScore: {
-      displayName: 'ReadabilityScore';
+    metallic: {
+      displayName: 'Metallic';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
-    shaderProfile: {
-      displayName: 'ShaderProfile';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    textureCount: {
-      displayName: 'TextureCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    roughness: {
+      displayName: 'Roughness';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +110,17 @@ export namespace registerMaterialProfile {
   };
 
   /**
-   * Registers or updates a material definition with readability scoring and shader profile binding.
+   * Registers a new material profile with PBR parameters, readability constraints, and texture binding references.
    */
   export interface Params {
+    readonly baseColorB?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly baseColorG: ActionParam.PrimitiveType<'double'>;
+
+    readonly baseColorR: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +131,15 @@ export namespace registerMaterialProfile {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly materialName: ActionParam.PrimitiveType<'string'>;
 
-    readonly readabilityScore: ActionParam.PrimitiveType<'double'>;
+    readonly metallic?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly shaderProfile?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly textureCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly roughness?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace registerMaterialProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers or updates a material definition with readability scoring and shader profile binding.
+     * Registers a new material profile with PBR parameters, readability constraints, and texture binding references.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerMaterialProfile.Params,
@@ -132,29 +164,33 @@ export namespace registerMaterialProfile {
 }
 
 /**
- * Registers or updates a material definition with readability scoring and shader profile binding.
+ * Registers a new material profile with PBR parameters, readability constraints, and texture binding references.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} [baseColorB]
+ * @param {ActionParam.PrimitiveType<"double">} baseColorG
+ * @param {ActionParam.PrimitiveType<"double">} baseColorR
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} materialName
- * @param {ActionParam.PrimitiveType<"double">} readabilityScore
- * @param {ActionParam.PrimitiveType<"string">} [shaderProfile]
- * @param {ActionParam.PrimitiveType<"integer">} textureCount
+ * @param {ActionParam.PrimitiveType<"double">} [metallic]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [roughness]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerMaterialProfile extends ActionDefinition<registerMaterialProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerMaterialProfile';
-    description: 'Registers or updates a material definition with readability scoring and shader profile binding.';
+    description: 'Registers a new material profile with PBR parameters, readability constraints, and texture binding references.';
     displayName: 'Register Material Profile';
     modifiedEntities: {
       MaterialDefinition: {

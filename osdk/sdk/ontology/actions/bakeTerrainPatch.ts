@@ -23,6 +23,12 @@ export namespace bakeTerrainPatch {
       nullable: false;
       type: 'integer';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,6 +59,12 @@ export namespace bakeTerrainPatch {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     patchCoordinates: {
       displayName: 'PatchCoordinates';
       multiplicity: false;
@@ -64,6 +76,12 @@ export namespace bakeTerrainPatch {
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     seed: {
       displayName: 'Seed';
@@ -92,12 +110,14 @@ export namespace bakeTerrainPatch {
   };
 
   /**
-   * Bakes a deterministic heightfield patch with high/medium/low LODs, analytic normals, and crack-hiding skirts.
+   * Bakes a deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, continuous UVs, explicit bounds, and crack-hiding skirts using kotoba.render.terrain.
    */
   export interface Params {
     readonly amplitude?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly baseSegments: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,9 +129,13 @@ export namespace bakeTerrainPatch {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly patchCoordinates: ActionParam.PrimitiveType<'string'>;
 
     readonly patchSize: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly seed?: ActionParam.PrimitiveType<'integer'> | null;
 
@@ -125,7 +149,7 @@ export namespace bakeTerrainPatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Bakes a deterministic heightfield patch with high/medium/low LODs, analytic normals, and crack-hiding skirts.
+     * Bakes a deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, continuous UVs, explicit bounds, and crack-hiding skirts using kotoba.render.terrain.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: bakeTerrainPatch.Params,
@@ -140,7 +164,7 @@ export namespace bakeTerrainPatch {
 }
 
 /**
- * Bakes a deterministic heightfield patch with high/medium/low LODs, analytic normals, and crack-hiding skirts.
+ * Bakes a deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, continuous UVs, explicit bounds, and crack-hiding skirts using kotoba.render.terrain.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -148,13 +172,16 @@ export namespace bakeTerrainPatch {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"double">} [amplitude]
  * @param {ActionParam.PrimitiveType<"integer">} baseSegments
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} patchCoordinates
  * @param {ActionParam.PrimitiveType<"integer">} patchSize
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [seed]
  * @param {ActionParam.PrimitiveType<"integer">} [skirtDepth]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +190,7 @@ export namespace bakeTerrainPatch {
 export interface bakeTerrainPatch extends ActionDefinition<bakeTerrainPatch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'bakeTerrainPatch';
-    description: 'Bakes a deterministic heightfield patch with high/medium/low LODs, analytic normals, and crack-hiding skirts.';
+    description: 'Bakes a deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, continuous UVs, explicit bounds, and crack-hiding skirts using kotoba.render.terrain.';
     displayName: 'Bake Terrain Patch';
     modifiedEntities: {
       TerrainPatch: {

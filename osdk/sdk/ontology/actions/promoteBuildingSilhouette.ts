@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteBuildingSilhouette {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    archetype: {
-      displayName: 'Archetype';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,8 +41,20 @@ export namespace promoteBuildingSilhouette {
       nullable: false;
       type: 'string';
     };
-    footprintArea: {
-      displayName: 'FootprintArea';
+    floorCount: {
+      displayName: 'FloorCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    footprintDepth: {
+      displayName: 'FootprintDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    footprintWidth: {
+      displayName: 'FootprintWidth';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -53,23 +65,35 @@ export namespace promoteBuildingSilhouette {
       nullable: false;
       type: 'string';
     };
-    heightUnits: {
-      displayName: 'HeightUnits';
+    lodHigh: {
+      displayName: 'LodHigh';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    silhouetteType: {
+      displayName: 'SilhouetteType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    totalHeight: {
+      displayName: 'TotalHeight';
       multiplicity: false;
       nullable: true;
       type: 'double';
-    };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lodCount: {
-      displayName: 'LodCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +110,10 @@ export namespace promoteBuildingSilhouette {
   };
 
   /**
-   * Promotes a building silhouette from draft to active render inclusion with LOD validation.
+   * Promotes a building silhouette from draft status to production-ready, validating LOD consistency and material binding integrity.
    */
   export interface Params {
-    readonly archetype: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +123,23 @@ export namespace promoteBuildingSilhouette {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly footprintArea: ActionParam.PrimitiveType<'double'>;
+    readonly floorCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly footprintDepth: ActionParam.PrimitiveType<'double'>;
+
+    readonly footprintWidth: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly heightUnits?: ActionParam.PrimitiveType<'double'> | null;
+    readonly lodHigh?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lodCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly silhouetteType: ActionParam.PrimitiveType<'string'>;
+
+    readonly totalHeight?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace promoteBuildingSilhouette {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Promotes a building silhouette from draft to active render inclusion with LOD validation.
+     * Promotes a building silhouette from draft status to production-ready, validating LOD consistency and material binding integrity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteBuildingSilhouette.Params,
@@ -132,29 +164,33 @@ export namespace promoteBuildingSilhouette {
 }
 
 /**
- * Promotes a building silhouette from draft to active render inclusion with LOD validation.
+ * Promotes a building silhouette from draft status to production-ready, validating LOD consistency and material binding integrity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} archetype
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} footprintArea
+ * @param {ActionParam.PrimitiveType<"integer">} [floorCount]
+ * @param {ActionParam.PrimitiveType<"double">} footprintDepth
+ * @param {ActionParam.PrimitiveType<"double">} footprintWidth
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [heightUnits]
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"integer">} lodCount
+ * @param {ActionParam.PrimitiveType<"integer">} [lodHigh]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} silhouetteType
+ * @param {ActionParam.PrimitiveType<"double">} [totalHeight]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteBuildingSilhouette extends ActionDefinition<promoteBuildingSilhouette.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteBuildingSilhouette';
-    description: 'Promotes a building silhouette from draft to active render inclusion with LOD validation.';
+    description: 'Promotes a building silhouette from draft status to production-ready, validating LOD consistency and material binding integrity.';
     displayName: 'Promote Building Silhouette';
     modifiedEntities: {
       BuildingSilhouette: {

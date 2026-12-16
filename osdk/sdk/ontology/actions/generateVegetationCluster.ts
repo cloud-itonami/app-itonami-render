@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateVegetationCluster {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     clusterDensity: {
       displayName: 'ClusterDensity';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     createdAt: {
@@ -47,23 +53,41 @@ export namespace generateVegetationCluster {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     lodHigh: {
       displayName: 'LodHigh';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     lodLow: {
       displayName: 'LodLow';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
+    };
+    maxHeight: {
+      displayName: 'MaxHeight';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    minHeight: {
+      displayName: 'MinHeight';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     species: {
       displayName: 'Species';
@@ -86,10 +110,12 @@ export namespace generateVegetationCluster {
   };
 
   /**
-   * Generates a deterministic vegetation mesh with screen-space LODs and registers it for WebGPU.
+   * Generates a deterministic vegetation cluster mesh with high/low screen-space LODs, explicit bounds, and WebGPU mesh registration data using kotoba.render.vegetation.
    */
   export interface Params {
-    readonly clusterDensity?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly clusterDensity: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,11 +127,17 @@ export namespace generateVegetationCluster {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lodHigh?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly lodHigh: ActionParam.PrimitiveType<'integer'>;
+    readonly lodLow?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly lodLow: ActionParam.PrimitiveType<'integer'>;
+    readonly maxHeight?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly minHeight: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly species: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace generateVegetationCluster {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generates a deterministic vegetation mesh with screen-space LODs and registers it for WebGPU.
+     * Generates a deterministic vegetation cluster mesh with high/low screen-space LODs, explicit bounds, and WebGPU mesh registration data using kotoba.render.vegetation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateVegetationCluster.Params,
@@ -132,21 +164,25 @@ export namespace generateVegetationCluster {
 }
 
 /**
- * Generates a deterministic vegetation mesh with screen-space LODs and registers it for WebGPU.
+ * Generates a deterministic vegetation cluster mesh with high/low screen-space LODs, explicit bounds, and WebGPU mesh registration data using kotoba.render.vegetation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [clusterDensity]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} clusterDensity
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"integer">} lodHigh
- * @param {ActionParam.PrimitiveType<"integer">} lodLow
+ * @param {ActionParam.PrimitiveType<"integer">} [lodHigh]
+ * @param {ActionParam.PrimitiveType<"integer">} [lodLow]
+ * @param {ActionParam.PrimitiveType<"double">} [maxHeight]
+ * @param {ActionParam.PrimitiveType<"double">} minHeight
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} species
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace generateVegetationCluster {
 export interface generateVegetationCluster extends ActionDefinition<generateVegetationCluster.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateVegetationCluster';
-    description: 'Generates a deterministic vegetation mesh with screen-space LODs and registers it for WebGPU.';
+    description: 'Generates a deterministic vegetation cluster mesh with high/low screen-space LODs, explicit bounds, and WebGPU mesh registration data using kotoba.render.vegetation.';
     displayName: 'Generate Vegetation Cluster';
     modifiedEntities: {
       VegetationAsset: {

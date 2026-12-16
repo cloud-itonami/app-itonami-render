@@ -17,24 +17,52 @@ import type {
 
 export namespace MaterialDefinition {
   export type PropertyKeys =
+    | 'baseColorB'
+    | 'baseColorG'
+    | 'baseColorR'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'materialName'
-    | 'readabilityScore'
-    | 'shaderProfile'
-    | 'textureCount'
+    | 'metallic'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'roughness'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly building: $SingleLinkAccessor<BuildingSilhouette>;
+    readonly buildingSilhouette: $SingleLinkAccessor<BuildingSilhouette>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BaseColorB'
+     */
+    readonly baseColorB: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BaseColorG'
+     */
+    readonly baseColorG: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BaseColorR'
+     */
+    readonly baseColorR: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +96,33 @@ export namespace MaterialDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MaterialName'
      */
     readonly materialName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReadabilityScore'
+     *   display name: 'Metallic'
      */
-    readonly readabilityScore: $PropType['double'] | undefined;
+    readonly metallic: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShaderProfile'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shaderProfile: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TextureCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly textureCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Roughness'
+     */
+    readonly roughness: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface MaterialDefinition extends $ObjectTypeDefinition {
     strictProps: MaterialDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MaterialDefinition';
-    description: 'A material specification with readability constraints, texture references, and shader configuration.';
+    description: 'A registered material profile with PBR parameters, readability constraints, and texture binding references.';
     displayName: 'Material Definition';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,42 @@ export interface MaterialDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      building: $ObjectMetadata.Link<BuildingSilhouette, false>;
+      buildingSilhouette: $ObjectMetadata.Link<BuildingSilhouette, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BaseColorB'
+       */
+      baseColorB: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BaseColorG'
+       */
+      baseColorG: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BaseColorR'
+       */
+      baseColorR: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +243,33 @@ export interface MaterialDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MaterialName'
        */
       materialName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadabilityScore'
+       *   display name: 'Metallic'
        */
-      readabilityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      metallic: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShaderProfile'
+       *   display name: 'OntologyVerificationState'
        */
-      shaderProfile: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TextureCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      textureCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Roughness'
+       */
+      roughness: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

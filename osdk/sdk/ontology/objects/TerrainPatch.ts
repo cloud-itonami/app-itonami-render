@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RenderPipelineSpec } from './RenderPipelineSpec.js';
 import type { VegetationAsset } from './VegetationAsset.js';
-import type { BuildingSilhouette } from './BuildingSilhouette.js';
+import type { RenderPipelineSpec } from './RenderPipelineSpec.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,21 +22,25 @@ export namespace TerrainPatch {
   export type PropertyKeys =
     | 'amplitude'
     | 'baseSegments'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'patchCoordinates'
     | 'patchSize'
+    | 'repositoryAnchorId'
     | 'seed'
     | 'skirtDepth'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly buildings: BuildingSilhouette.ObjectSet;
-    readonly pipeline: $SingleLinkAccessor<RenderPipelineSpec>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly renderPipelineSpec: $SingleLinkAccessor<RenderPipelineSpec>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly vegetationAssets: VegetationAsset.ObjectSet;
   }
 
@@ -52,6 +57,12 @@ export namespace TerrainPatch {
      *   display name: 'BaseSegments'
      */
     readonly baseSegments: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,6 +96,12 @@ export namespace TerrainPatch {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PatchCoordinates'
      */
     readonly patchCoordinates: $PropType['string'] | undefined;
@@ -94,6 +111,12 @@ export namespace TerrainPatch {
      *   display name: 'PatchSize'
      */
     readonly patchSize: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +171,7 @@ export interface TerrainPatch extends $ObjectTypeDefinition {
     strictProps: TerrainPatch.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TerrainPatch';
-    description: 'A deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, UVs, and crack-hiding skirts.';
+    description: 'A deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, continuous UVs, explicit bounds, and crack-hiding skirts.';
     displayName: 'Terrain Patch';
     icon: {
       type: 'blueprint';
@@ -157,14 +180,15 @@ export interface TerrainPatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      buildings: $ObjectMetadata.Link<BuildingSilhouette, true>;
-      pipeline: $ObjectMetadata.Link<RenderPipelineSpec, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      renderPipelineSpec: $ObjectMetadata.Link<RenderPipelineSpec, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       vegetationAssets: $ObjectMetadata.Link<VegetationAsset, true>;
     };
     pluralDisplayName: '';
@@ -183,6 +207,12 @@ export interface TerrainPatch extends $ObjectTypeDefinition {
        *   display name: 'BaseSegments'
        */
       baseSegments: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,6 +246,12 @@ export interface TerrainPatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PatchCoordinates'
        */
       patchCoordinates: $PropertyDef<'string', 'nullable', 'single'>;
@@ -225,6 +261,12 @@ export interface TerrainPatch extends $ObjectTypeDefinition {
        *   display name: 'PatchSize'
        */
       patchSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

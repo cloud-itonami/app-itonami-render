@@ -1,3 +1,4 @@
+export { activateRenderPipelineSpec } from './actions/activateRenderPipelineSpec.js';
 export { bakeTerrainPatch } from './actions/bakeTerrainPatch.js';
 export { evaluateQualityContract } from './actions/evaluateQualityContract.js';
 export { generateVegetationCluster } from './actions/generateVegetationCluster.js';

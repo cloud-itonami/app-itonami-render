@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TerrainPatch } from './TerrainPatch.js';
+import type { QualityContract } from './QualityContract.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,35 @@ import type {
 
 export namespace VegetationAsset {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'clusterDensity'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'lodHigh'
     | 'lodLow'
+    | 'maxHeight'
+    | 'minHeight'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'species'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly qualityContracts: QualityContract.ObjectSet;
     readonly terrainPatch: $SingleLinkAccessor<TerrainPatch>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,12 +86,6 @@ export namespace VegetationAsset {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LodHigh'
      */
     readonly lodHigh: $PropType['integer'] | undefined;
@@ -89,6 +95,30 @@ export namespace VegetationAsset {
      *   display name: 'LodLow'
      */
     readonly lodLow: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaxHeight'
+     */
+    readonly maxHeight: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MinHeight'
+     */
+    readonly minHeight: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +167,7 @@ export interface VegetationAsset extends $ObjectTypeDefinition {
     strictProps: VegetationAsset.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VegetationAsset';
-    description: 'A procedurally generated vegetation mesh (broadleaf, conifer, or shrub) with screen-space LODs and WebGPU registration data.';
+    description: 'A deterministic procedural vegetation mesh (broadleaf, conifer, or shrub) with high/low screen-space LODs and explicit bounds.';
     displayName: 'Vegetation Asset';
     icon: {
       type: 'blueprint';
@@ -146,18 +176,25 @@ export interface VegetationAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      qualityContracts: $ObjectMetadata.Link<QualityContract, true>;
       terrainPatch: $ObjectMetadata.Link<TerrainPatch, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,12 +234,6 @@ export interface VegetationAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LodHigh'
        */
       lodHigh: $PropertyDef<'integer', 'nullable', 'single'>;
@@ -212,6 +243,30 @@ export interface VegetationAsset extends $ObjectTypeDefinition {
        *   display name: 'LodLow'
        */
       lodLow: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaxHeight'
+       */
+      maxHeight: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MinHeight'
+       */
+      minHeight: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
