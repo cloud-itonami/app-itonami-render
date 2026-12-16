@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RenderPipelineSpec } from './RenderPipelineSpec.js';
+import type { VegetationAsset } from './VegetationAsset.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,33 @@ import type {
 
 export namespace QualityContract {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'contractVersion'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
-    | 'lastEvaluated'
     | 'maxDrawCalls'
     | 'minFrameRate'
+    | 'minResolution'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly pipeline: $SingleLinkAccessor<RenderPipelineSpec>;
+    readonly renderPipelineSpec: $SingleLinkAccessor<RenderPipelineSpec>;
+    readonly vegetationAsset: $SingleLinkAccessor<VegetationAsset>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,18 +84,6 @@ export namespace QualityContract {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
-     */
-    readonly isEnforced: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastEvaluated'
-     */
-    readonly lastEvaluated: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MaxDrawCalls'
      */
     readonly maxDrawCalls: $PropType['integer'] | undefined;
@@ -95,6 +93,24 @@ export namespace QualityContract {
      *   display name: 'MinFrameRate'
      */
     readonly minFrameRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MinResolution'
+     */
+    readonly minResolution: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +153,7 @@ export interface QualityContract extends $ObjectTypeDefinition {
     strictProps: QualityContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'QualityContract';
-    description: 'A shared render quality contract (ADR-0002) defining acceptance criteria for pipeline outputs.';
+    description: 'A shared render quality contract (ADR-0002) defining admission criteria and validation gates for pipeline artifacts.';
     displayName: 'Quality Contract';
     icon: {
       type: 'blueprint';
@@ -146,18 +162,25 @@ export interface QualityContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pipeline: $ObjectMetadata.Link<RenderPipelineSpec, false>;
+      renderPipelineSpec: $ObjectMetadata.Link<RenderPipelineSpec, false>;
+      vegetationAsset: $ObjectMetadata.Link<VegetationAsset, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,18 +220,6 @@ export interface QualityContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
-       */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastEvaluated'
-       */
-      lastEvaluated: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MaxDrawCalls'
        */
       maxDrawCalls: $PropertyDef<'integer', 'nullable', 'single'>;
@@ -218,6 +229,24 @@ export interface QualityContract extends $ObjectTypeDefinition {
        *   display name: 'MinFrameRate'
        */
       minFrameRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MinResolution'
+       */
+      minResolution: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

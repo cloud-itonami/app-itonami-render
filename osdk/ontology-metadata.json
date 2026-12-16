@@ -1,32 +1,23 @@
 {
   "actionTypes": {
-    "bake-terrain-patch": {
-      "apiName": "bake-terrain-patch",
-      "description": "Bakes a deterministic heightfield patch with high/medium/low LODs, analytic normals, and crack-hiding skirts.",
-      "displayName": "Bake Terrain Patch",
+    "activate-render-pipeline-spec": {
+      "apiName": "activate-render-pipeline-spec",
+      "description": "Activates a render pipeline specification, validating stage ordering, sampling strategy, and post-processing chain against the governing quality contract.",
+      "displayName": "Activate Render Pipeline Spec",
       "operations": [
         {
-          "objectTypeApiName": "TerrainPatch",
+          "objectTypeApiName": "RenderPipelineSpec",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "amplitude": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Amplitude",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "baseSegments": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "BaseSegments",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,6 +109,236 @@
             }
           }
         },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "postProcessChain": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostProcessChain",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "samplingStrategy": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SamplingStrategy",
+          "required": true,
+          "typeClasses": []
+        },
+        "specName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpecName",
+          "required": true,
+          "typeClasses": []
+        },
+        "stageOrder": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StageOrder",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "worldPreset": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WorldPreset",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.activate-render-pipeline-spec",
+      "status": "ACTIVE"
+    },
+    "bake-terrain-patch": {
+      "apiName": "bake-terrain-patch",
+      "description": "Bakes a deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, continuous UVs, explicit bounds, and crack-hiding skirts using kotoba.render.terrain.",
+      "displayName": "Bake Terrain Patch",
+      "operations": [
+        {
+          "objectTypeApiName": "TerrainPatch",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "amplitude": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Amplitude",
+          "required": false,
+          "typeClasses": []
+        },
+        "baseSegments": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BaseSegments",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "patchCoordinates": {
           "dataType": {
             "type": "string"
@@ -134,6 +355,15 @@
           "description": "",
           "displayName": "PatchSize",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "seed": {
@@ -178,7 +408,7 @@
     },
     "evaluate-quality-contract": {
       "apiName": "evaluate-quality-contract",
-      "description": "Runs the shared render quality contract checks against current pipeline outputs.",
+      "description": "Evaluates a quality contract against current pipeline artifacts, computing the validation digest and determining admission status.",
       "displayName": "Evaluate Quality Contract",
       "operations": [
         {
@@ -187,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "contractVersion": {
           "dataType": {
             "type": "string"
@@ -285,24 +524,6 @@
             }
           }
         },
-        "isEnforced": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsEnforced",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastEvaluated": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastEvaluated",
-          "required": false,
-          "typeClasses": []
-        },
         "maxDrawCalls": {
           "dataType": {
             "type": "integer"
@@ -318,7 +539,34 @@
           },
           "description": "",
           "displayName": "MinFrameRate",
+          "required": false,
+          "typeClasses": []
+        },
+        "minResolution": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "MinResolution",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -345,7 +593,7 @@
     },
     "generate-vegetation-cluster": {
       "apiName": "generate-vegetation-cluster",
-      "description": "Generates a deterministic vegetation mesh with screen-space LODs and registers it for WebGPU.",
+      "description": "Generates a deterministic vegetation cluster mesh with high/low screen-space LODs, explicit bounds, and WebGPU mesh registration data using kotoba.render.vegetation.",
       "displayName": "Generate Vegetation Cluster",
       "operations": [
         {
@@ -354,13 +602,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "clusterDensity": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "ClusterDensity",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -452,22 +709,13 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
         "lodHigh": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "LodHigh",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "lodLow": {
@@ -476,7 +724,43 @@
           },
           "description": "",
           "displayName": "LodLow",
+          "required": false,
+          "typeClasses": []
+        },
+        "maxHeight": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MaxHeight",
+          "required": false,
+          "typeClasses": []
+        },
+        "minHeight": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MinHeight",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "species": {
@@ -512,7 +796,7 @@
     },
     "promote-building-silhouette": {
       "apiName": "promote-building-silhouette",
-      "description": "Promotes a building silhouette from draft to active render inclusion with LOD validation.",
+      "description": "Promotes a building silhouette from draft status to production-ready, validating LOD consistency and material binding integrity.",
       "displayName": "Promote Building Silhouette",
       "operations": [
         {
@@ -521,13 +805,13 @@
         }
       ],
       "parameters": {
-        "archetype": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Archetype",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -584,12 +868,30 @@
             }
           }
         },
-        "footprintArea": {
+        "floorCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FloorCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "footprintDepth": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "FootprintArea",
+          "displayName": "FootprintDepth",
+          "required": true,
+          "typeClasses": []
+        },
+        "footprintWidth": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FootprintWidth",
           "required": true,
           "typeClasses": []
         },
@@ -628,31 +930,49 @@
             }
           }
         },
-        "heightUnits": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "HeightUnits",
-          "required": false,
-          "typeClasses": []
-        },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "lodCount": {
+        "lodHigh": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "LodCount",
+          "displayName": "LodHigh",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "silhouetteType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SilhouetteType",
           "required": true,
+          "typeClasses": []
+        },
+        "totalHeight": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalHeight",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -679,7 +999,7 @@
     },
     "register-material-profile": {
       "apiName": "register-material-profile",
-      "description": "Registers or updates a material definition with readability scoring and shader profile binding.",
+      "description": "Registers a new material profile with PBR parameters, readability constraints, and texture binding references.",
       "displayName": "Register Material Profile",
       "operations": [
         {
@@ -688,6 +1008,42 @@
         }
       ],
       "parameters": {
+        "baseColorB": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BaseColorB",
+          "required": false,
+          "typeClasses": []
+        },
+        "baseColorG": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BaseColorG",
+          "required": true,
+          "typeClasses": []
+        },
+        "baseColorR": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BaseColorR",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -777,15 +1133,6 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
         "materialName": {
           "dataType": {
             "type": "string"
@@ -795,31 +1142,40 @@
           "required": true,
           "typeClasses": []
         },
-        "readabilityScore": {
+        "metallic": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ReadabilityScore",
-          "required": true,
+          "displayName": "Metallic",
+          "required": false,
           "typeClasses": []
         },
-        "shaderProfile": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShaderProfile",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "textureCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TextureCount",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roughness": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Roughness",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -847,117 +1203,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-render under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BuildingSilhouette": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,19 +1314,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "terrainPatch",
-          "cardinality": "ONE",
-          "displayName": "terrainPatch",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TerrainPatch.terrain-hosts-building.BuildingSilhouette",
-          "objectTypeApiName": "TerrainPatch",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "materials",
+          "apiName": "materialDefinitions",
           "cardinality": "MANY",
-          "displayName": "materials",
-          "linkTypeRid": "ri.BuildingSilhouette.building-uses-material.MaterialDefinition",
+          "displayName": "materialDefinitions",
+          "linkTypeRid": "ri.BuildingSilhouette.building-silhouette-uses-material.MaterialDefinition",
           "objectTypeApiName": "MaterialDefinition",
           "status": "ACTIVE"
         }
@@ -987,7 +1326,7 @@
         "aliases": [],
         "apiName": "BuildingSilhouette",
         "datasources": [],
-        "description": "A deterministically generated building mesh (stepped-tower or industrial-block) with screen-space LOD forms.",
+        "description": "A deterministic stepped-tower or industrial-block building mesh with high, medium, and low screen-space LOD forms.",
         "displayName": "Building Silhouette",
         "icon": {
           "color": "#2D72D2",
@@ -997,12 +1336,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "archetype": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Archetype",
-            "rid": "ri.BuildingSilhouette.archetype",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BuildingSilhouette.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1057,12 +1396,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "footprintArea": {
+          "floorCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FloorCount",
+            "rid": "ri.BuildingSilhouette.floorCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "footprintDepth": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "FootprintArea",
-            "rid": "ri.BuildingSilhouette.footprintArea",
+            "displayName": "FootprintDepth",
+            "rid": "ri.BuildingSilhouette.footprintDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "footprintWidth": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FootprintWidth",
+            "rid": "ri.BuildingSilhouette.footprintWidth",
             "status": {
               "type": "active"
             },
@@ -1081,36 +1444,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "heightUnits": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "HeightUnits",
-            "rid": "ri.BuildingSilhouette.heightUnits",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.BuildingSilhouette.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lodCount": {
+          "lodHigh": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "LodCount",
-            "rid": "ri.BuildingSilhouette.lodCount",
+            "displayName": "LodHigh",
+            "rid": "ri.BuildingSilhouette.lodHigh",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BuildingSilhouette.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BuildingSilhouette.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "silhouetteType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SilhouetteType",
+            "rid": "ri.BuildingSilhouette.silhouetteType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalHeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalHeight",
+            "rid": "ri.BuildingSilhouette.totalHeight",
             "status": {
               "type": "active"
             },
@@ -1151,7 +1538,7 @@
     "MaterialDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,11 +1547,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "building",
+          "apiName": "buildingSilhouette",
           "cardinality": "ONE",
-          "displayName": "building",
+          "displayName": "buildingSilhouette",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BuildingSilhouette.building-uses-material.MaterialDefinition",
+          "linkTypeRid": "ri.BuildingSilhouette.building-silhouette-uses-material.MaterialDefinition",
           "objectTypeApiName": "BuildingSilhouette",
           "status": "ACTIVE"
         }
@@ -1173,7 +1560,7 @@
         "aliases": [],
         "apiName": "MaterialDefinition",
         "datasources": [],
-        "description": "A material specification with readability constraints, texture references, and shader configuration.",
+        "description": "A registered material profile with PBR parameters, readability constraints, and texture binding references.",
         "displayName": "Material Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1183,6 +1570,54 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "baseColorB": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BaseColorB",
+            "rid": "ri.MaterialDefinition.baseColorB",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "baseColorG": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BaseColorG",
+            "rid": "ri.MaterialDefinition.baseColorG",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "baseColorR": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BaseColorR",
+            "rid": "ri.MaterialDefinition.baseColorR",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaterialDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1243,18 +1678,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.MaterialDefinition.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "materialName": {
             "dataType": {
               "type": "string"
@@ -1267,36 +1690,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "readabilityScore": {
+          "metallic": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ReadabilityScore",
-            "rid": "ri.MaterialDefinition.readabilityScore",
+            "displayName": "Metallic",
+            "rid": "ri.MaterialDefinition.metallic",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shaderProfile": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShaderProfile",
-            "rid": "ri.MaterialDefinition.shaderProfile",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaterialDefinition.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "textureCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TextureCount",
-            "rid": "ri.MaterialDefinition.textureCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaterialDefinition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "roughness": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Roughness",
+            "rid": "ri.MaterialDefinition.roughness",
             "status": {
               "type": "active"
             },
@@ -1337,7 +1772,7 @@
     "QualityContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1346,12 +1781,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "pipeline",
+          "apiName": "renderPipelineSpec",
           "cardinality": "ONE",
-          "displayName": "pipeline",
+          "displayName": "renderPipelineSpec",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RenderPipelineSpec.pipeline-governed-by-quality.QualityContract",
+          "linkTypeRid": "ri.RenderPipelineSpec.render-pipeline-spec-governs-quality.QualityContract",
           "objectTypeApiName": "RenderPipelineSpec",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "vegetationAsset",
+          "cardinality": "ONE",
+          "displayName": "vegetationAsset",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VegetationAsset.vegetation-asset-constrained-by-quality.QualityContract",
+          "objectTypeApiName": "VegetationAsset",
           "status": "ACTIVE"
         }
       ],
@@ -1359,7 +1803,7 @@
         "aliases": [],
         "apiName": "QualityContract",
         "datasources": [],
-        "description": "A shared render quality contract (ADR-0002) defining acceptance criteria for pipeline outputs.",
+        "description": "A shared render quality contract (ADR-0002) defining admission criteria and validation gates for pipeline artifacts.",
         "displayName": "Quality Contract",
         "icon": {
           "color": "#2D72D2",
@@ -1369,6 +1813,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.QualityContract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contractVersion": {
             "dataType": {
               "type": "string"
@@ -1441,30 +1897,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnforced": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsEnforced",
-            "rid": "ri.QualityContract.isEnforced",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastEvaluated": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastEvaluated",
-            "rid": "ri.QualityContract.lastEvaluated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "maxDrawCalls": {
             "dataType": {
               "type": "integer"
@@ -1483,6 +1915,42 @@
             },
             "displayName": "MinFrameRate",
             "rid": "ri.QualityContract.minFrameRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "minResolution": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MinResolution",
+            "rid": "ri.QualityContract.minResolution",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.QualityContract.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.QualityContract.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1523,7 +1991,7 @@
     "RenderPipelineSpec": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1532,19 +2000,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "stages",
-          "cardinality": "MANY",
-          "displayName": "stages",
-          "linkTypeRid": "ri.RenderPipelineSpec.pipeline-contains-stage.TerrainPatch",
-          "objectTypeApiName": "TerrainPatch",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "qualityContracts",
           "cardinality": "MANY",
           "displayName": "qualityContracts",
-          "linkTypeRid": "ri.RenderPipelineSpec.pipeline-governed-by-quality.QualityContract",
+          "linkTypeRid": "ri.RenderPipelineSpec.render-pipeline-spec-governs-quality.QualityContract",
           "objectTypeApiName": "QualityContract",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "terrainPatches",
+          "cardinality": "MANY",
+          "displayName": "terrainPatches",
+          "linkTypeRid": "ri.RenderPipelineSpec.render-pipeline-spec-includes-terrain.TerrainPatch",
+          "objectTypeApiName": "TerrainPatch",
           "status": "ACTIVE"
         }
       ],
@@ -1552,8 +2020,8 @@
         "aliases": [],
         "apiName": "RenderPipelineSpec",
         "datasources": [],
-        "description": "A declarative specification governing a render pipeline stage, sourced from resources/kotoba/render/pipeline_specs.edn.",
-        "displayName": "Pipeline Specification",
+        "description": "A declarative pipeline specification from resources/kotoba/render/pipeline_specs.edn governing stage ordering, sampling, and post-processing.",
+        "displayName": "Render Pipeline Spec",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1562,6 +2030,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RenderPipelineSpec.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1634,12 +2114,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModified",
-            "rid": "ri.RenderPipelineSpec.lastModified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RenderPipelineSpec.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postProcessChain": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostProcessChain",
+            "rid": "ri.RenderPipelineSpec.postProcessChain",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RenderPipelineSpec.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "samplingStrategy": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SamplingStrategy",
+            "rid": "ri.RenderPipelineSpec.samplingStrategy",
             "status": {
               "type": "active"
             },
@@ -1660,7 +2176,7 @@
           },
           "stageOrder": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
             "displayName": "StageOrder",
             "rid": "ri.RenderPipelineSpec.stageOrder",
@@ -1693,6 +2209,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "worldPreset": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WorldPreset",
+            "rid": "ri.RenderPipelineSpec.worldPreset",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RenderPipelineSpec",
@@ -1704,7 +2232,7 @@
     "TerrainPatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1713,28 +2241,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "pipeline",
-          "cardinality": "ONE",
-          "displayName": "pipeline",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RenderPipelineSpec.pipeline-contains-stage.TerrainPatch",
-          "objectTypeApiName": "RenderPipelineSpec",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "vegetationAssets",
           "cardinality": "MANY",
           "displayName": "vegetationAssets",
-          "linkTypeRid": "ri.TerrainPatch.terrain-supports-vegetation.VegetationAsset",
+          "linkTypeRid": "ri.TerrainPatch.terrain-patch-contains-vegetation.VegetationAsset",
           "objectTypeApiName": "VegetationAsset",
           "status": "ACTIVE"
         },
         {
-          "apiName": "buildings",
-          "cardinality": "MANY",
-          "displayName": "buildings",
-          "linkTypeRid": "ri.TerrainPatch.terrain-hosts-building.BuildingSilhouette",
-          "objectTypeApiName": "BuildingSilhouette",
+          "apiName": "renderPipelineSpec",
+          "cardinality": "ONE",
+          "displayName": "renderPipelineSpec",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RenderPipelineSpec.render-pipeline-spec-includes-terrain.TerrainPatch",
+          "objectTypeApiName": "RenderPipelineSpec",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.render-pipeline-ontology-to-repository-anchor.TerrainPatch",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.render-pipeline-ontology-to-canonical-parent.TerrainPatch",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1742,7 +2280,7 @@
         "aliases": [],
         "apiName": "TerrainPatch",
         "datasources": [],
-        "description": "A deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, UVs, and crack-hiding skirts.",
+        "description": "A deterministic heightfield terrain patch with canonical-grid LODs, analytic normals, continuous UVs, explicit bounds, and crack-hiding skirts.",
         "displayName": "Terrain Patch",
         "icon": {
           "color": "#2D72D2",
@@ -1770,6 +2308,18 @@
             },
             "displayName": "BaseSegments",
             "rid": "ri.TerrainPatch.baseSegments",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TerrainPatch.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1836,6 +2386,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TerrainPatch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "patchCoordinates": {
             "dataType": {
               "type": "string"
@@ -1854,6 +2416,18 @@
             },
             "displayName": "PatchSize",
             "rid": "ri.TerrainPatch.patchSize",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TerrainPatch.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1918,7 +2492,7 @@
     "VegetationAsset": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1931,8 +2505,16 @@
           "cardinality": "ONE",
           "displayName": "terrainPatch",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TerrainPatch.terrain-supports-vegetation.VegetationAsset",
+          "linkTypeRid": "ri.TerrainPatch.terrain-patch-contains-vegetation.VegetationAsset",
           "objectTypeApiName": "TerrainPatch",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "qualityContracts",
+          "cardinality": "MANY",
+          "displayName": "qualityContracts",
+          "linkTypeRid": "ri.VegetationAsset.vegetation-asset-constrained-by-quality.QualityContract",
+          "objectTypeApiName": "QualityContract",
           "status": "ACTIVE"
         }
       ],
@@ -1940,7 +2522,7 @@
         "aliases": [],
         "apiName": "VegetationAsset",
         "datasources": [],
-        "description": "A procedurally generated vegetation mesh (broadleaf, conifer, or shrub) with screen-space LODs and WebGPU registration data.",
+        "description": "A deterministic procedural vegetation mesh (broadleaf, conifer, or shrub) with high/low screen-space LODs and explicit bounds.",
         "displayName": "Vegetation Asset",
         "icon": {
           "color": "#2D72D2",
@@ -1950,6 +2532,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VegetationAsset.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "clusterDensity": {
             "dataType": {
               "type": "double"
@@ -2022,18 +2616,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.VegetationAsset.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lodHigh": {
             "dataType": {
               "type": "integer"
@@ -2052,6 +2634,54 @@
             },
             "displayName": "LodLow",
             "rid": "ri.VegetationAsset.lodLow",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxHeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MaxHeight",
+            "rid": "ri.VegetationAsset.maxHeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "minHeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MinHeight",
+            "rid": "ri.VegetationAsset.minHeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VegetationAsset.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VegetationAsset.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2100,54 +2730,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "renderPipelineOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "renderPipelineOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.render-pipeline-ontology-to-repository-anchor.TerrainPatch",
+          "objectTypeApiName": "TerrainPatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "renderPipelineOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "renderPipelineOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.render-pipeline-ontology-to-canonical-parent.TerrainPatch",
+          "objectTypeApiName": "TerrainPatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiRender",
-    "description": "Ontology for the kotoba-lang/render procedural 3D rendering pipeline covering terrain, vegetation, building, material, and quality subsystems.",
+    "description": "Governed ontology for the kotoba-lang/render pipeline covering terrain patches, building silhouettes, vegetation assets, material definitions, quality contracts, and render pipeline specifications.",
     "displayName": "Itonami Render Pipeline Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-render-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

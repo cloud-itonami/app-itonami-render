@@ -1,4 +1,5 @@
 export {
+  activateRenderPipelineSpec,
   bakeTerrainPatch,
   evaluateQualityContract,
   generateVegetationCluster,
@@ -12,7 +13,9 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   BuildingSilhouette,
+  RepositoryAnchor,
   MaterialDefinition,
+  SekaiShushuDomain,
   QualityContract,
   RenderPipelineSpec,
   TerrainPatch,
